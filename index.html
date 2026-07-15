@@ -3,87 +3,115 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bright Studio</title>
+    <title>P2P Blockchain</title>
     <meta
       name="description"
-      content="A clean modern landing page built with HTML, CSS, and JavaScript."
+      content="Browser-based peer-to-peer blockchain network. Each visitor is a node."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="hero">
-      <nav class="nav container">
-        <a class="brand" href="#">Bright Studio</a>
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-
-      <div class="container hero-content">
-        <div>
-          <p class="eyebrow">Modern web experiences</p>
-          <h1>Build a bold online presence with style.</h1>
-          <p class="hero-text">
-            We create fast, beautiful, and user-friendly websites that make a great first impression.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Get Started</a>
-            <button class="btn btn-secondary" id="timeButton">Show Local Time</button>
-          </div>
-          <p id="timeDisplay" class="time-display">Local time will appear here.</p>
-        </div>
-        <div class="card">
-          <h3>Why choose us?</h3>
-          <ul>
-            <li>Responsive layouts</li>
-            <li>Clean modern design</li>
-            <li>Fast loading pages</li>
-          </ul>
+    <header>
+      <div class="container header-inner">
+        <h1 class="logo">P2P Chain</h1>
+        <div class="status-bar">
+          <span class="peer-count" id="peerCount">Peers: 0</span>
+          <span class="node-id" id="nodeId"></span>
         </div>
       </div>
     </header>
 
-    <main>
-      <section id="about" class="section container">
-        <h2>Designed for growth</h2>
-        <p>
-          This starter site is a polished single-page experience built with simple technologies that are easy to customize.
-        </p>
-      </section>
+    <main class="container">
+      <section class="panels">
+        <!-- Mining Panel -->
+        <div class="panel">
+          <h2>Mining</h2>
+          <div class="mining-controls">
+            <div class="control-row">
+              <label for="difficulty">Difficulty</label>
+              <input
+                type="range"
+                id="difficulty"
+                min="1"
+                max="8"
+                value="4"
+              />
+              <span id="difficultyVal">4</span>
+            </div>
+            <div class="control-row">
+              <label>Your address</label>
+              <code id="minerAddress" class="address"></code>
+            </div>
+            <div class="mining-buttons">
+              <button id="startMining" class="btn btn-primary">
+                Start Mining
+              </button>
+              <button id="stopMining" class="btn btn-danger" disabled>
+                Stop
+              </button>
+            </div>
+            <div id="miningStatus" class="mining-status hidden">
+              <div class="hashrate" id="hashRate">0 H/s</div>
+              <div class="nonce" id="currentNonce">Nonce: 0</div>
+              <div class="hash-preview" id="currentHash">--</div>
+            </div>
+          </div>
+        </div>
 
-      <section id="services" class="section section-alt">
-        <div class="container grid">
-          <article class="feature">
-            <h3>Landing Pages</h3>
-            <p>Convert visitors into customers with a clear message and strong visuals.</p>
-          </article>
-          <article class="feature">
-            <h3>Business Sites</h3>
-            <p>Share your story, services, and contact information in one place.</p>
-          </article>
-          <article class="feature">
-            <h3>Portfolio Sites</h3>
-            <p>Showcase your work beautifully on any device.</p>
-          </article>
+        <!-- Transaction Panel -->
+        <div class="panel">
+          <h2>Send Transaction</h2>
+          <div class="tx-form">
+            <div class="control-row">
+              <label for="txTo">To (Peer ID)</label>
+              <select id="txTo">
+                <option value="">-- select peer --</option>
+              </select>
+            </div>
+            <div class="control-row">
+              <label for="txAmount">Amount</label>
+              <input
+                type="number"
+                id="txAmount"
+                min="1"
+                value="10"
+                placeholder="10"
+              />
+            </div>
+            <div class="control-row">
+              <label>Your balance</label>
+              <span id="balance" class="balance">0</span>
+            </div>
+            <button id="sendTx" class="btn btn-primary">Send</button>
+          </div>
         </div>
       </section>
 
-      <section id="contact" class="section container contact">
-        <h2>Ready to launch?</h2>
-        <p>Send a quick message and we will help you get started.</p>
-        <a class="btn btn-primary" href="mailto:hello@brightstudio.example">Contact Us</a>
+      <!-- Mempool -->
+      <section class="panel full-width">
+        <h2>
+          Mempool
+          <span class="badge" id="mempoolCount">0</span>
+        </h2>
+        <div id="mempoolList" class="tx-list"></div>
+      </section>
+
+      <!-- Chain View -->
+      <section class="panel full-width">
+        <h2>
+          Blockchain
+          <span class="badge" id="chainLength">0</span>
+        </h2>
+        <div id="chainList" class="chain-list"></div>
+      </section>
+
+      <!-- Event Log -->
+      <section class="panel full-width">
+        <h2>Event Log</h2>
+        <div id="eventLog" class="event-log"></div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-content">
-        <p>© <span id="year"></span> Bright Studio</p>
-        <p>Built with HTML, CSS, and JavaScript</p>
-      </div>
-    </footer>
-
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>
