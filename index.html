@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bright Studio</title>
+    <meta
+      name="description"
+      content="A clean modern landing page built with HTML, CSS, and JavaScript."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav container">
+        <a class="brand" href="#">Bright Studio</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="container hero-content">
+        <div>
+          <p class="eyebrow">Modern web experiences</p>
+          <h1>Build a bold online presence with style.</h1>
+          <p class="hero-text">
+            We create fast, beautiful, and user-friendly websites that make a great first impression.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get Started</a>
+            <button class="btn btn-secondary" id="timeButton">Show Local Time</button>
+          </div>
+          <p id="timeDisplay" class="time-display">Local time will appear here.</p>
+        </div>
+        <div class="card">
+          <h3>Why choose us?</h3>
+          <ul>
+            <li>Responsive layouts</li>
+            <li>Clean modern design</li>
+            <li>Fast loading pages</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about" class="section container">
+        <h2>Designed for growth</h2>
+        <p>
+          This starter site is a polished single-page experience built with simple technologies that are easy to customize.
+        </p>
+      </section>
+
+      <section id="services" class="section section-alt">
+        <div class="container grid">
+          <article class="feature">
+            <h3>Landing Pages</h3>
+            <p>Convert visitors into customers with a clear message and strong visuals.</p>
+          </article>
+          <article class="feature">
+            <h3>Business Sites</h3>
+            <p>Share your story, services, and contact information in one place.</p>
+          </article>
+          <article class="feature">
+            <h3>Portfolio Sites</h3>
+            <p>Showcase your work beautifully on any device.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section container contact">
+        <h2>Ready to launch?</h2>
+        <p>Send a quick message and we will help you get started.</p>
+        <a class="btn btn-primary" href="mailto:hello@brightstudio.example">Contact Us</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <p>© <span id="year"></span> Bright Studio</p>
+        <p>Built with HTML, CSS, and JavaScript</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
